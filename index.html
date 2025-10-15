@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            /* light blue */
+        }
+        
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+            /* dark blue */
+        }
+        
+        form {
+            background-color: white;
+            width: 380px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid #1976d2;
+            /* blue border */
+            border-radius: 10px;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        
+        input,
+        textarea {
+            width: 95%;
+            padding: 6px;
+            margin: 6px 0;
+            border: 1px solid #90caf9;
+            border-radius: 5px;
+        }
+        
+        .btns {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        input[type=submit],
+        input[type=reset] {
+            width: 48%;
+            background-color: #1976d2;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            padding: 8px;
+            cursor: pointer;
+        }
+        
+        input[type=submit]:hover,
+        input[type=reset]:hover {
+            background-color: #0d47a1;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            var fname = document.forms["regForm"]["fname"].value;
+            if (!/^[A-Za-z]+$/.test(fname) || fname.length < 6) {
+                alert("First Name should contain only alphabets and be at least 6 characters.");
+                return false;
+            }
+
+            var lname = document.forms["regForm"]["lname"].value;
+            if (lname == "") {
+                alert("Last Name cannot be empty.");
+                return false;
+            }
+
+            var password = document.forms["regForm"]["password"].value;
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return false;
+            }
+
+            var email = document.forms["regForm"]["email"].value;
+            var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+            if (!emailPattern.test(email)) {
+                alert("Enter a valid email (example: name@domain.com).");
+                return false;
+            }
+
+            var mobile = document.forms["regForm"]["mobile"].value;
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                alert("Mobile number must have exactly 10 digits.");
+                return false;
+            }
+
+            var address = document.forms["regForm"]["address"].value;
+            if (address == "") {
+                alert("Address cannot be empty.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Registration Form</h2>
+    <form name="regForm" onsubmit="return validateForm()">
+        <label>First Name:</label>
+        <input type="text" name="fname">
+
+        <label>Last Name:</label>
+        <input type="text" name="lname">
+
+        <label>Password:</label>
+        <input type="password" name="password">
+
+        <label>Email:</label>
+        <input type="text" name="email">
+
+        <label>Mobile Number:</label>
+        <input type="text" name="mobile">
+
+        <label>Address:</label>
+        <textarea name="address" rows="3"></textarea>
+
+        <div class="btns">
+            <input type="submit" value="Register">
+            <input type="reset" value="Clear">
+        </div>
+    </form>
+</body>
+
+</html>
